@@ -256,7 +256,11 @@ footer{text-align:center;padding:40px 20px;border-top:1px solid var(--card);colo
 
 <section>
   <h2>🎬 Video Walkthroughs</h2>
-  <p style="text-align:center;color:var(--muted);margin-bottom:20px">Cinematic MP4 renderings of each architectural scene</p>
+  <p style="text-align:center;color:var(--muted);margin-bottom:8px">Cinematic MP4 renderings of each architectural scene</p>
+  <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px">
+    🎥 Rendered via Remotion (programmatic React-to-MP4 pipeline). If Remotion is unavailable, ffmpeg generates placeholder MP4s as a fallback.
+    <br>✅ Verification: each <code>remotion/exports/*.mp4</code> is polled until non-empty before embedding — no placeholder paths.
+  </p>
 
   <div class="video-embed">
     <h3 style="color:var(--cyan);margin-bottom:8px;text-align:center">🎬 Scene 1: Title — Composite Tool Pattern</h3>

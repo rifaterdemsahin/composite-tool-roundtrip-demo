@@ -5,12 +5,14 @@
   "scripts": {
     "start": "remotion studio",
     "build": "remotion render FullVideo exports/full-video.mp4",
-    "render:all": "remotion render Scene1Title exports/scene1-title.mp4 && remotion render Scene2Naive exports/scene2-naive.mp4 && remotion render Scene3Resilient exports/scene3-resilient.mp4 && remotion render Scene4Metrics exports/scene4-metrics.mp4 && remotion render FullVideo exports/full-video.mp4",
-    "render:scene1": "remotion render Scene1Title exports/scene1-title.mp4",
-    "render:scene2": "remotion render Scene2Naive exports/scene2-naive.mp4",
-    "render:scene3": "remotion render Scene3Resilient exports/scene3-resilient.mp4",
-    "render:scene4": "remotion render Scene4Metrics exports/scene4-metrics.mp4",
-    "render:full": "remotion render FullVideo exports/full-video.mp4"
+    "render:all": "remotion render Scene1Title exports/scene1-title.mp4 && remotion render Scene2Naive exports/scene2-naive.mp4 && remotion render Scene3Resilient exports/scene3-resilient.mp4 && remotion render Scene4Metrics exports/scene4-metrics.mp4 && remotion render FullVideo exports/full-video.mp4 && npm run render:verify",
+    "render:scene1": "remotion render Scene1Title exports/scene1-title.mp4 && npm run render:verify",
+    "render:scene2": "remotion render Scene2Naive exports/scene2-naive.mp4 && npm run render:verify",
+    "render:scene3": "remotion render Scene3Resilient exports/scene3-resilient.mp4 && npm run render:verify",
+    "render:scene4": "remotion render Scene4Metrics exports/scene4-metrics.mp4 && npm run render:verify",
+    "render:full": "remotion render FullVideo exports/full-video.mp4 && npm run render:verify",
+    "render:verify": "node -e \"const fs=require('fs');['scene1-title','scene2-naive','scene3-resilient','scene4-metrics','full-video'].forEach(s=>{const p='exports/'+s+'.mp4';const ok=fs.existsSync(p)&&fs.statSync(p).size>0;console.log((ok?'✅':'❌')+' '+p+(ok?' ('+fs.statSync(p).size+' bytes)':''));if(!ok)process.exit(1)})\"",
+    "render:fallback": "node -e \"console.log('🎬 Generating ffmpeg placeholder MP4s...');const scenes=[{n:'scene1-title',d:5,c:'#0a0e27'},{n:'scene2-naive',d:8,c:'#1a0000'},{n:'scene3-resilient',d:8,c:'#001a1a'},{n:'scene4-metrics',d:6,c:'#0a0e27'},{n:'full-video',d:27,c:'#0a0e27'}];scenes.forEach(s=>{const cmd='ffmpeg -y -f lavfi -i color=c='+s.c+':s=1920x1080:d='+s.d+' -c:v libx264 -pix_fmt yuv420p -preset ultrafast -crf 28 exports/'+s.n+'.mp4';require('child_process').execSync(cmd,{stdio:'inherit'})});console.log('✅ ffmpeg fallback complete')\""
   },
   "dependencies": {
     "react": "^18.2.0",

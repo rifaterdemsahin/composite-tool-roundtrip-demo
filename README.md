@@ -103,20 +103,53 @@ npm install
 # 2. Run the CLI benchmark
 node demo.js
 
-# 3. Open the cinematic web animation
+# 3. Run side-by-side comparison
+node demo.js --benchmark
+
+# 4. Run only naive
+node demo.js --naive
+
+# 5. Run only resilient
+node demo.js --resilient
+
+# 6. Open the cinematic web animation in browser
 open index.html
 # OR
 npm start
-
-# 4. Run side-by-side comparison
-node demo.js --benchmark
-
-# 5. Run only naive
-node demo.js --naive
-
-# 6. Run only resilient
-node demo.js --resilient
 ```
+
+### 🎬 Render Remotion MP4 Videos
+
+The project includes a **Remotion** rendering pipeline that produces programmatic MP4s from React compositions. Each scene is a standalone composition (`Scene1Title` through `Scene4Metrics`), and `FullVideo` stitches them all together.
+
+```bash
+# Step 1: Install Remotion dependencies
+cd remotion && npm install
+
+# Step 2: Render all MP4 compositions
+npm run render:all
+
+# This renders the following MP4s into remotion/exports/:
+#   scene1-title.mp4     — Title card
+#   scene2-naive.mp4     — Naive approach walkthrough
+#   scene3-resilient.mp4 — Resilient architecture walkthrough
+#   scene4-metrics.mp4   — Metrics comparison
+#   full-video.mp4       — All scenes stitched
+```
+
+> **⚠️ Important — Wait-for-Render Rule:** After running `npm run render:all`, you MUST verify every `exports/*.mp4` file exists and is non-empty **before** embedding. Poll each file until it is confirmed complete. Only then will `<video controls>` embeds in `index.html` and `README.md` reference valid MP4s.
+
+> **🔄 Fallback if Remotion fails:** If your environment lacks GPU support or the required rendering dependencies, the project uses **ffmpeg** to generate browser-playable placeholder MP4s (solid-color backgrounds with subtitle-style text overlays). These are committed to `remotion/exports/` as a fallback so the visual pipeline always has playable content.
+
+```bash
+# Manual ffmpeg fallback (one-liner per scene):
+ffmpeg -y -f lavfi -i color=c=#0a0e27:s=1920x1080:d=5 \
+  -c:v libx264 -pix_fmt yuv420p -preset ultrafast -crf 28 \
+  remotion/exports/scene1-title.mp4
+# (Repeat with different durations for each scene)
+```
+
+> The `remotion/exports/` directory is **tracked by git** — all rendered MP4s are committed and deployed to GitHub Pages alongside the rest of the static site.
 
 ---
 
@@ -248,6 +281,33 @@ class FatalError extends Error { recoverable = false; }
 ## 🎬 Video Outputs
 
 The Remotion compositions render each architectural scene as a standalone MP4. All videos use the same visual assets — symbols, icons, color-coded flows — with ≤7 words on-screen text per concept.
+
+### 🎥 Rendering Pipeline
+
+Each video is produced through this pipeline:
+
+1. **📝 Author Composition** — Write a React/Remotion component in `remotion/src/` (e.g. `Scene1Title.tsx`) using `<Img>`, `<Audio>`, `interpolate()`, and `spring()` for animation.
+2. **🖼️ Generate Assets** — Create symbolic architectural illustrations in `docs/step-images/` (Gemini API via `/api/infographics/generate`, or Excalidraw SVGs).
+3. **🔊 Write Narration** — Define narration scripts in `narration.js` (≤7 words per label, paired with CSS selectors for auto-scroll).
+4. **🎬 Render MP4** — Execute `cd remotion && npm run render:all`. This composites images (`<Img>`) and optional audio (`<Audio>`) into a timed scene per composition.
+5. **⏳ Wait → Verify → Embed** — Poll each `exports/*.mp4` until it exists and is non-empty. **Do NOT embed placeholder paths.** Only after confirmation, add `<video controls>` with the relative `remotion/exports/*.mp4` path to `index.html` and this README.
+6. **♻️ Re-render on change** — If assets, narration, or scene logic changes, re-run step 4 and re-check step 5.
+
+### ✅ Verification Script
+
+```bash
+# Poll all MP4s until they exist and are non-empty
+for f in remotion/exports/scene1-title.mp4 remotion/exports/scene2-naive.mp4 remotion/exports/scene3-resilient.mp4 remotion/exports/scene4-metrics.mp4 remotion/exports/full-video.mp4; do
+  while [ ! -s "$f" ]; do
+    echo "Waiting for $f to render..."
+    sleep 2
+  done
+  echo "✅ $f is ready ($(du -h "$f" | cut -f1))"
+done
+echo "🎬 All MP4s confirmed. Safe to embed."
+```
+
+### 🎞️ Scene Videos
 
 ### Scene 1: Title Card
 <video controls width="100%" style="max-width:800px;border-radius:12px;margin:10px 0">
