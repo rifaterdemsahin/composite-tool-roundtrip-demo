@@ -1,0 +1,26 @@
+{
+  "name": "composite-tool-roundtrip-remotion",
+  "version": "1.0.0",
+  "description": "🎬 Remotion compositions for Composite Tool Round-Trip Demo MP4s",
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render FullVideo exports/full-video.mp4",
+    "render:all": "remotion render Scene1Title exports/scene1-title.mp4 && remotion render Scene2Naive exports/scene2-naive.mp4 && remotion render Scene3Resilient exports/scene3-resilient.mp4 && remotion render Scene4Metrics exports/scene4-metrics.mp4 && remotion render FullVideo exports/full-video.mp4",
+    "render:scene1": "remotion render Scene1Title exports/scene1-title.mp4",
+    "render:scene2": "remotion render Scene2Naive exports/scene2-naive.mp4",
+    "render:scene3": "remotion render Scene3Resilient exports/scene3-resilient.mp4",
+    "render:scene4": "remotion render Scene4Metrics exports/scene4-metrics.mp4",
+    "render:full": "remotion render FullVideo exports/full-video.mp4"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/renderer": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/react": "^18.2.0"
+  }
+}

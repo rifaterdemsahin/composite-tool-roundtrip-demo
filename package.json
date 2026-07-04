@@ -1,0 +1,16 @@
+{
+  "name": "composite-tool-roundtrip-demo",
+  "version": "1.0.0",
+  "description": "⚡ Architectural demo: Composite tools reduce API round-trips — Claude AI Architect Exam solution",
+  "type": "module",
+  "scripts": {
+    "start": "open index.html",
+    "naive": "node demo.js --naive",
+    "resilient": "node demo.js --resilient",
+    "demo": "node demo.js",
+    "benchmark": "node demo.js --benchmark"
+  },
+  "keywords": ["claude-ai-architect", "composite-tools", "round-trip-optimization", "gsap", "remotion"],
+  "license": "MIT",
+  "author": "⚡ Built with DeepSeek V4 Flash"
+}

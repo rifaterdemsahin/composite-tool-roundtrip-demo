@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 750" style="background:#0a0e27;font-family:'Segoe UI',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#00d4aa"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#e94560"/>
+    </marker>
+  </defs>
+
+  <rect x="30" y="20" width="840" height="52" rx="8" fill="#1a1f4e"/>
+  <text x="450" y="52" fill="#00d4aa" font-size="18" font-weight="bold" text-anchor="middle">🔀 UML Sequence / Workflow Diagram — Naive vs Resilient Flow</text>
+
+  <!-- Lifeline headers -->
+  <rect x="40" y="100" width="140" height="36" rx="6" fill="#1a1f4e" stroke="#e94560" stroke-width="1.5"/>
+  <text x="110" y="123" fill="#e94560" font-size="13" font-weight="bold" text-anchor="middle">Client</text>
+
+  <rect x="230" y="100" width="140" height="36" rx="6" fill="#1a1f4e" stroke="#e8c766" stroke-width="1.5"/>
+  <text x="300" y="123" fill="#e8c766" font-size="13" font-weight="bold" text-anchor="middle">Coordinator</text>
+
+  <rect x="420" y="100" width="140" height="36" rx="6" fill="#1a1f4e" stroke="#e94560" stroke-width="1.5"/>
+  <text x="490" y="123" fill="#e94560" font-size="13" font-weight="bold" text-anchor="middle">NaiveAgent</text>
+
+  <rect x="610" y="100" width="140" height="36" rx="6" fill="#1a1f4e" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="680" y="123" fill="#00d4aa" font-size="13" font-weight="bold" text-anchor="middle">ResilientAgent</text>
+
+  <rect x="790" y="100" width="80" height="36" rx="6" fill="#1a1f4e" stroke="#667799" stroke-width="1.5"/>
+  <text x="830" y="123" fill="#667799" font-size="13" font-weight="bold" text-anchor="middle">Store</text>
+
+  <!-- Lifelines (vertical dashed lines) -->
+  <line x1="110" y1="140" x2="110" y2="700" stroke="#333" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="300" y1="140" x2="300" y2="700" stroke="#333" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="490" y1="140" x2="490" y2="700" stroke="#333" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="680" y1="140" x2="680" y2="700" stroke="#333" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="830" y1="140" x2="830" y2="700" stroke="#333" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Section: NAIVE PATH -->
+  <rect x="35" y="150" width="200" height="24" rx="4" fill="#e94560" opacity="0.2"/>
+  <text x="135" y="167" fill="#e94560" font-size="12" font-weight="bold" text-anchor="middle">❌ NAIVE PATH (4 round-trips)</text>
+
+  <!-- Arrow 1: Client→Coordinator -->
+  <line x1="110" y1="190" x2="290" y2="190" stroke="#e8c766" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="200" y="183" fill="#c8d6e5" font-size="10" text-anchor="middle">process(query)</text>
+
+  <!-- Arrow 2: Coordinator→Naive -->
+  <line x1="300" y1="210" x2="480" y2="210" stroke="#e94560" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <!-- Arrow 3-5: Naive→Store (3 calls) -->
+  <line x1="490" y1="240" x2="820" y2="240" stroke="#e94560" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="655" y="233" fill="#e94560" font-size="10" text-anchor="middle">getCustomer(id) — call 1</text>
+
+  <line x1="490" y1="270" x2="820" y2="270" stroke="#e94560" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="655" y="263" fill="#e94560" font-size="10" text-anchor="middle">lookupOrder(id) — call 2</text>
+
+  <line x1="490" y1="300" x2="820" y2="300" stroke="#e94560" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="655" y="293" fill="#e94560" font-size="10" text-anchor="middle">getCustomer(id) — call 3</text>
+
+  <!-- Naive throws -->
+  <line x1="490" y1="330" x2="300" y2="350" stroke="#e94560" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow-red)"/>
+  <text x="395" y="343" fill="#e94560" font-size="10" text-anchor="middle">💥 throws FatalError</text>
+
+  <!-- Coordinator intervenes -->
+  <line x1="300" y1="370" x2="110" y2="390" stroke="#e8c766" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="205" y="383" fill="#e8c766" font-size="10" text-anchor="middle">⚠️ Intervention: 1</text>
+
+  <!-- Section: RESILIENT PATH -->
+  <rect x="35" y="420" width="220" height="24" rx="4" fill="#00d4aa" opacity="0.2"/>
+  <text x="145" y="437" fill="#00d4aa" font-size="12" font-weight="bold" text-anchor="middle">✅ RESILIENT PATH (1 round-trip)</text>
+
+  <!-- Arrow: Client→Coordinator -->
+  <line x1="110" y1="460" x2="290" y2="460" stroke="#e8c766" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="200" y="453" fill="#c8d6e5" font-size="10" text-anchor="middle">process(query)</text>
+
+  <!-- Arrow: Coordinator→Resilient -->
+  <line x1="300" y1="480" x2="670" y2="480" stroke="#00d4aa" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Arrow: Resilient→Store (composite) -->
+  <line x1="680" y1="510" x2="820" y2="510" stroke="#00d4aa" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="750" y="503" fill="#00d4aa" font-size="10" font-weight="bold" text-anchor="middle">getCustomerWithOrders(id) — 1 call ✅</text>
+
+  <!-- Store returns composite -->
+  <line x1="830" y1="540" x2="680" y2="540" stroke="#66ff99" stroke-width="2"/>
+  <text x="755" y="533" fill="#66ff99" font-size="10" text-anchor="middle">📦 {customer, orders}</text>
+
+  <!-- Resilient returns to Coordinator -->
+  <line x1="680" y1="570" x2="300" y2="590" stroke="#00d4aa" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="490" y="583" fill="#00d4aa" font-size="10" text-anchor="middle">✅ Result {status: 'success'}</text>
+
+  <!-- Coordinator returns to Client -->
+  <line x1="300" y1="610" x2="110" y2="630" stroke="#e8c766" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="205" y="623" fill="#c8d6e5" font-size="10" text-anchor="middle">✅ Complete — 0 interventions</text>
+
+  <!-- Legend -->
+  <rect x="580" y="660" width="280" height="80" rx="6" fill="#0f1440" stroke="#667799" stroke-width="1"/>
+  <text x="720" y="682" fill="#667799" font-size="11" text-anchor="middle">Legend</text>
+  <line x1="595" y1="698" x2="645" y2="698" stroke="#e94560" stroke-width="2"/>
+  <text x="655" y="702" fill="#e94560" font-size="10">Naive flow</text>
+  <line x1="595" y1="718" x2="645" y2="718" stroke="#00d4aa" stroke-width="2"/>
+  <text x="655" y="722" fill="#00d4aa" font-size="10">Resilient flow</text>
+  <line x1="770" y1="698" x2="820" y2="698" stroke="#66ff99" stroke-width="2"/>
+  <text x="830" y="702" fill="#66ff99" font-size="10">Success</text>
+  <line x1="770" y1="718" x2="820" y2="718" stroke="#e8c766" stroke-width="1.5"/>
+  <text x="830" y="722" fill="#e8c766" font-size="10">Coordinator</text>
+</svg>

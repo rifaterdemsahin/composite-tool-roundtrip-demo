@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" style="background:#0a0e27;font-family:'Segoe UI',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#00d4aa"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#e94560"/>
+    </marker>
+    <marker id="arrow-empty" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,3 L10,5 L0,7 Z" fill="none" stroke="#667799" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect x="30" y="20" width="840" height="52" rx="8" fill="#1a1f4e"/>
+  <text x="450" y="52" fill="#00d4aa" font-size="18" font-weight="bold" text-anchor="middle">📐 UML Class Diagram — Composite Tool Architecture</text>
+
+  <!-- Interface block -->
+  <rect x="50" y="100" width="260" height="110" rx="8" fill="#0f1440" stroke="#00d4aa" stroke-width="2"/>
+  <text x="180" y="128" fill="#00d4aa" font-size="14" font-weight="bold" text-anchor="middle">«interface» ISubagent</text>
+  <line x1="50" y1="138" x2="310" y2="138" stroke="#00d4aa" stroke-width="1"/>
+  <text x="65" y="158" fill="#c8d6e5" font-size="12">+ process(query): Promise&lt;Result&gt;</text>
+
+  <!-- Naive Subagent -->
+  <rect x="50" y="250" width="260" height="140" rx="8" fill="#1a1f4e" stroke="#e94560" stroke-width="2"/>
+  <text x="180" y="278" fill="#e94560" font-size="14" font-weight="bold" text-anchor="middle">❌ NaiveSubagent</text>
+  <line x1="50" y1="288" x2="310" y2="288" stroke="#e94560" stroke-width="1"/>
+  <text x="65" y="308" fill="#c8d6e5" font-size="12">- dataStore: DataStore</text>
+  <text x="65" y="328" fill="#c8d6e5" font-size="12">+ process(query): Promise&lt;Result&gt;</text>
+  <text x="65" y="348" fill="#ff6666" font-size="11" font-style="italic">// throws raw exceptions</text>
+  <text x="65" y="368" fill="#ff6666" font-size="11" font-style="italic">// no retry logic</text>
+  <line x1="180" y1="240" x2="180" y2="250" stroke="#e94560" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <!-- Resilient Subagent -->
+  <rect x="580" y="250" width="280" height="180" rx="8" fill="#1a1f4e" stroke="#00d4aa" stroke-width="2"/>
+  <text x="720" y="278" fill="#00d4aa" font-size="14" font-weight="bold" text-anchor="middle">✅ ResilientSubagent</text>
+  <line x1="580" y1="288" x2="860" y2="288" stroke="#00d4aa" stroke-width="1"/>
+  <text x="595" y="308" fill="#c8d6e5" font-size="12">- dataStore: DataStore</text>
+  <text x="595" y="328" fill="#c8d6e5" font-size="12">- maxRetries: number</text>
+  <text x="595" y="348" fill="#c8d6e5" font-size="12">+ process(query): Promise&lt;Result&gt;</text>
+  <text x="595" y="368" fill="#66ff99" font-size="11" font-style="italic">// structured Result w/ status</text>
+  <text x="595" y="388" fill="#66ff99" font-size="11" font-style="italic">// retry w/ exponential backoff</text>
+  <text x="595" y="408" fill="#66ff99" font-size="11" font-style="italic">// graceful escalation</text>
+  <line x1="310" y1="300" x2="580" y2="300" stroke="#00d4aa" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow)"/>
+
+  <!-- Coordinator -->
+  <rect x="300" y="490" width="280" height="130" rx="8" fill="#1a1f4e" stroke="#e8c766" stroke-width="2"/>
+  <text x="440" y="518" fill="#e8c766" font-size="14" font-weight="bold" text-anchor="middle">Coordinator</text>
+  <line x1="300" y1="528" x2="580" y2="528" stroke="#e8c766" stroke-width="1"/>
+  <text x="315" y="548" fill="#c8d6e5" font-size="12">+ subagent: ISubagent</text>
+  <text x="315" y="568" fill="#c8d6e5" font-size="12">+ interventions: number</text>
+  <text x="315" y="588" fill="#c8d6e5" font-size="12">+ execute(query): Promise&lt;Result&gt;</text>
+  <text x="315" y="608" fill="#c8d6e5" font-size="12">+ executeAll(queries): Promise&lt;Metrics&gt;</text>
+  <line x1="440" y1="380" x2="440" y2="490" stroke="#00d4aa" stroke-width="1.5" stroke-dasharray="6,3"/>
+
+  <!-- DataStore -->
+  <rect x="580" y="100" width="280" height="130" rx="8" fill="#1a1f4e" stroke="#667799" stroke-width="2"/>
+  <text x="720" y="128" fill="#c8d6e5" font-size="14" font-weight="bold" text-anchor="middle">DataStore</text>
+  <line x1="580" y1="138" x2="860" y2="138" stroke="#667799" stroke-width="1"/>
+  <text x="595" y="158" fill="#c8d6e5" font-size="12">+ getCustomer(id): Promise&lt;Customer&gt;</text>
+  <text x="595" y="178" fill="#c8d6e5" font-size="12">+ lookupOrder(id): Promise&lt;Order&gt;</text>
+  <text x="595" y="198" fill="#00d4aa" font-size="12" font-weight="bold">+ getCustomerWithOrders(id): Promise&lt;Obj&gt;</text>
+  <text x="595" y="218" fill="#c8d6e5" font-size="12">+ getOrdersByCustomer(id): Promise&lt;Order[]&gt;</text>
+  <line x1="310" y1="155" x2="580" y2="155" stroke="#667799" stroke-width="1.5" marker-end="url(#arrow-empty)"/>
+
+  <!-- Legend -->
+  <rect x="620" y="630" width="250" height="60" rx="6" fill="#0f1440" stroke="#667799" stroke-width="1"/>
+  <text x="745" y="652" fill="#667799" font-size="11" text-anchor="middle">Legend</text>
+  <line x1="635" y1="668" x2="685" y2="668" stroke="#00d4aa" stroke-width="2"/>
+  <text x="695" y="672" fill="#00d4aa" font-size="10">Implements</text>
+  <line x1="770" y1="668" x2="820" y2="668" stroke="#667799" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="830" y="672" fill="#667799" font-size="10">Uses</text>
+</svg>
